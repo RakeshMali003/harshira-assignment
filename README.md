@@ -4,58 +4,6 @@
 
 Find the constant term `c` of a polynomial `f(x) = ax² + bx + c` using Lagrange interpolation from given roots provided in various number bases.
 
-## 📋 Assignment Details
-
-- **Duration**: 45 minutes
-- **Language**: JavaScript (Node.js) - Any language except Python allowed
-- **Method**: Polynomial interpolation using Shamir's Secret Sharing principle
-- **Goal**: Find the constant term `c` which equals `f(0)`
-
-## 🏗️ Project Structure
-
-```
-E:\harshira\
-├── package.json          # Node.js project configuration
-├── src/
-│   └── main.js          # Main application logic
-└── data/
-    ├── testcase1.json   # Test case 1 (4 roots, k=3)
-    └── testcase2.json   # Test case 2 (10 roots, k=7)
-```
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js (version 14 or higher)
-- Terminal/Command Prompt
-
-### Installation & Setup
-
-1. **Clone or create the project:**
-   ```bash
-   mkdir hashira-assignment
-   cd hashira-assignment
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   # No external dependencies required - uses built-in Node.js modules
-   npm install
-   ```
-
-### Running the Code
-
-```bash
-# Run test case 1
-npm run test1
-
-# Run test case 2
-npm run test2
-
-# Or run directly
-node src/main.js data/testcase1.json
-node src/main.js data/testcase2.json
-```
 
 ## 📊 Test Results
 
@@ -185,15 +133,6 @@ function findConstantTerm(points, k) {
 }
 ```
 
-## ✨ Features
-
-- ✅ **Multi-base support** (2-36 bases)
-- ✅ **Large number precision** (BigInt)
-- ✅ **Error handling** (invalid inputs, missing files)
-- ✅ **Clean output formatting**
-- ✅ **Modular code structure**
-- ✅ **Comprehensive logging**
-- ✅ **Mathematical verification**
 
 ## 🧪 Testing
 
@@ -228,34 +167,5 @@ The program provides:
 3. **Interpolation Details**: Points used for calculation
 4. **Final Answer**: The constant term c
 
-## 🔗 GitHub Repository
-
-**Repository**: [Your GitHub Link Here]
-
-### Submission Files
-- `src/main.js` - Main application logic
-- `package.json` - Project configuration  
-- `data/testcase1.json` - Test case 1
-- `data/testcase2.json` - Test case 2
-- `README.md` - This documentation
-
-## 👨‍💻 Author
-
-**Your Name**
-- Assignment: Hashira Placements Assignment
-- Language: JavaScript (Node.js)
-- Algorithm: Lagrange Interpolation
-- Date: [Current Date]
-
-## 📄 License
-
-MIT License - Feel free to use this code for educational purposes.
-
----
-
-## 🏆 Final Results
-
 - **Test Case 1**: `c = 3`
 - **Test Case 2**: `c = -6290016743746469796`
-
-✅ **Assignment Completed Successfully!**
