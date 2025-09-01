@@ -69,71 +69,6 @@ The solution uses **Shamir's Secret Sharing** principle:
 - The constant term `c = f(0)` can be found using Lagrange interpolation
 - Formula: `f(0) = Σ(yi * Π((0-xj)/(xi-xj)))` for i≠j
 
-## 📁 Input Format
-
-### JSON Structure
-```json
-{
-    "keys": {
-        "n": 4,        // Total number of roots provided
-        "k": 3         // Minimum roots required (degree + 1)
-    },
-    "1": {
-        "base": "10",  // Number base (2-36)
-        "value": "4"   // Value in specified base
-    },
-    "2": {
-        "base": "2",
-        "value": "111"
-    }
-    // ... more points
-}
-```
-
-### Root Format Examples
-- **Decimal**: `"base": "10", "value": "4"` → 4
-- **Binary**: `"base": "2", "value": "111"` → 7
-- **Hexadecimal**: `"base": "16", "value": "e1b5e05623d881f"` → large number
-
-## 🎯 Key Algorithms Used
-
-### 1. Base Conversion
-```javascript
-function convertToDecimal(value, base) {
-    const digits = "0123456789abcdefghijklmnopqrstuvwxyz";
-    let result = 0n;
-    const bigBase = BigInt(base);
-    
-    for (let i = 0; i < value.length; i++) {
-        const digit = digits.indexOf(value[i].toLowerCase());
-        result = result * bigBase + BigInt(digit);
-    }
-    return result;
-}
-```
-
-### 2. Lagrange Interpolation
-```javascript
-function findConstantTerm(points, k) {
-    let result = 0n;
-    
-    for (let i = 0; i < k; i++) {
-        let numerator = 1n, denominator = 1n;
-        
-        for (let j = 0; j < k; j++) {
-            if (i !== j) {
-                numerator *= (0n - points[j].x);
-                denominator *= (points[i].x - points[j].x);
-            }
-        }
-        
-        result += (points[i].y * numerator) / denominator;
-    }
-    return result;
-}
-```
-
-
 ## 🧪 Testing
 
 The solution has been tested with:
@@ -147,10 +82,10 @@ The solution has been tested with:
 Given points: (1,4), (2,7), (3,12)
 
 Manual verification shows the polynomial f(x) = x² + 0x + 3:
-- f(1) = 1² + 0(1) + 3 = 4 ✓
-- f(2) = 2² + 0(2) + 3 = 7 ✓  
-- f(3) = 3² + 0(3) + 3 = 12 ✓
-- f(0) = 0² + 0(0) + 3 = 3 ✓
+- f(1) = 1² + 0(1) + 3 = 4 
+- f(2) = 2² + 0(2) + 3 = 7   
+- f(3) = 3² + 0(3) + 3 = 12 
+- f(0) = 0² + 0(0) + 3 = 3 
 
 ## 🚀 Performance
 
