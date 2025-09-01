@@ -1,0 +1,15 @@
+{
+  "name": "hashira",
+  "version": "1.0.0",
+  "description": "Polynomial interpolation for Hashira Placements Assignment",
+  "main": "src/main.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.js",
+    "test1": "node src/main.js data/testcase1.json",
+    "test2": "node src/main.js data/testcase2.json"
+  },
+  "keywords": ["polynomial", "interpolation", "secret-sharing"],
+  "author": "Your Name",
+  "license": "MIT"
+}
